@@ -1,41 +1,81 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Simple Calculator</title>
-    <link rel="stylesheet" href="style.css" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Super Pro Ultra Calculator — iPhone Mock</title>
+  <!-- Link to Tailwind CSS and custom styles -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+  <style>
+    /* Inline CSS for variables that CSS/JS files can access */
+    :root {
+      --calc-bg: #1e1e1e;
+      --op-color: #ff9500;
+      --spec-color: #a5a5a5;
+      --num-color: #333333;
+      --text-color: #ffffff;
+    }
+  </style>
 </head>
 <body>
-    <div class="calculator">
-        <input type="text" id="display" disabled />
+  <div class="phone-wrap">
+    <div class="iphone-pro">
+      <div class="island"></div>
 
-        <div class="buttons">
-            <button onclick="clearDisplay()">C</button>
-            <button onclick="appendValue('/')">/</button>
-            <button onclick="appendValue('*')">*</button>
-            <button onclick="deleteLast()">DEL</button>
-
-            <button onclick="appendValue('7')">7</button>
-            <button onclick="appendValue('8')">8</button>
-            <button onclick="appendValue('9')">9</button>
-            <button onclick="appendValue('-')">-</button>
-
-            <button onclick="appendValue('4')">4</button>
-            <button onclick="appendValue('5')">5</button>
-            <button onclick="appendValue('6')">6</button>
-            <button onclick="appendValue('+')">+</button>
-
-            <button onclick="appendValue('1')">1</button>
-            <button onclick="appendValue('2')">2</button>
-            <button onclick="appendValue('3')">3</button>
-            <button rowspan="2" onclick="calculateResult()">=</button>
-
-            <button onclick="appendValue('0')" class="zero">0</button>
-            <button onclick="appendValue('.')">.</button>
+      <div class="screen">
+        <!-- lock overlay (slide to open) - Always visible initially -->
+        <div class="lock-overlay" id="lockOverlay">
+          <div class="lock-card">
+            <div class="handle"></div>
+            <div class="text-xl font-bold">Slide to open</div>
+            <div class="text-sm mt-1 opacity-90">Tap anywhere or swipe up</div>
+          </div>
         </div>
-    </div>
 
-    <script src="script.js"></script>
+        <!-- Calculator Content - Hidden and scaled down initially -->
+        <div class="content" id="calcContent">
+          <div class="calc">
+            <input type="text" id="display" readonly value="0">
+
+            <div class="buttons" id="buttons">
+              <!-- Row 1 -->
+              <button class="btn spec" data-val="C">C</button>
+              <button class="btn spec" data-val="±">±</button>
+              <button class="btn spec" data-val="(">(</button>
+              <button class="btn op" data-val="/">÷</button>
+              
+              <!-- Row 2 -->
+              <button class="btn num" data-val="7">7</button>
+              <button class="btn num" data-val="8">8</button>
+              <button class="btn num" data-val="9">9</button>
+              <button class="btn op" data-val="*">×</button>
+
+              <!-- Row 3 -->
+              <button class="btn num" data-val="4">4</button>
+              <button class="btn num" data-val="5">5</button>
+              <button class="btn num" data-val="6">6</button>
+              <button class="btn op" data-val="-">−</button>
+
+              <!-- Row 4 -->
+              <button class="btn num" data-val="1">1</button>
+              <button class="btn num" data-val="2">2</button>
+              <button class="btn num" data-val="3">3</button>
+              <button class="btn op" data-val="+">+</button>
+
+              <!-- Row 5 -->
+              <button class="btn num zero" data-val="0">0</button>
+              <button class="btn num" data-val=".">.</button>
+              <button class="btn op eq" data-val="=">=</button>
+              <button class="btn spec" data-val=")">)</button>
+            </div>
+          </div>
+        </div><!-- content -->
+      </div><!-- screen -->
+    </div><!-- iphone-pro -->
+  </div><!-- phone-wrap -->
+
+  <script src="script.js"></script>
 </body>
 </html>

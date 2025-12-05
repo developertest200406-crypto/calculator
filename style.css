@@ -1,37 +1,177 @@
+/* Calculator Styles (style.css) */
+
+/* Base body and phone wrap */
 body {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    height: 100vh;
-    background: #f0f0f0;
-    font-family: Arial;
+  background: #111;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  font-family: 'Inter', sans-serif;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  padding: 20px;
 }
 
-.calculator {
-    width: 260px;
-    padding: 20px;
-    background: #fff;
-    border-radius: 10px;
-    box-shadow: 0px 0px 10px #aaa;
+.phone-wrap {
+  width: 100%;
+  max-width: 360px; /* iPhone width */
+  height: 780px; /* iPhone height */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+  border-radius: 40px;
+  overflow: hidden;
+}
+
+.iphone-pro {
+  width: 100%;
+  height: 100%;
+  background: black;
+  position: relative;
+  border-radius: 40px;
+  border: 6px solid #222;
+  box-shadow: inset 0 0 10px rgba(255, 255, 255, 0.1);
+  overflow: hidden;
+}
+
+/* Dynamic Island */
+.island {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100px;
+  height: 25px;
+  background: black;
+  border-radius: 15px;
+  z-index: 50;
+}
+
+.screen {
+  width: 100%;
+  height: 100%;
+  background: var(--calc-bg);
+  position: relative;
+}
+
+/* Calculator Content Animation Initial State */
+.content {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transform: translateY(100vh) scale(0.2);
+  transition: opacity 0.5s ease-out, transform 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94); /* Custom cubic-bezier for spring/smooth effect */
+  transition-delay: 0.2s; /* Delay start until after lock screen interaction */
+  padding-top: 50px; /* Top margin for status bar */
+}
+
+.content.active {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+/* Lock Overlay */
+.lock-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--calc-bg);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  padding-bottom: 20px;
+  color: white;
+  touch-action: none; /* Prevents default scrolling */
+  will-change: transform; /* Optimize for animation */
+  z-index: 100;
+  transform: translateY(0);
+  transition: opacity 0.3s ease-out; /* For fade out */
+}
+
+.lock-overlay.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.lock-card {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.handle {
+  width: 120px;
+  height: 5px;
+  background: white;
+  border-radius: 2.5px;
+  margin: 10px auto 15px;
+}
+
+/* Calculator Specific Styles */
+.calc {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 0 16px 20px 16px;
 }
 
 #display {
-    width: 100%;
-    height: 50px;
-    margin-bottom: 15px;
-    text-align: right;
-    font-size: 24px;
-    padding: 10px;
+  background: transparent;
+  border: none;
+  color: white;
+  text-align: right;
+  font-size: 6rem;
+  font-weight: 200;
+  padding: 10px 10px 10px 0;
+  flex-grow: 1; /* Allows display to take up available space */
+  margin-bottom: 5px; /* Add margin to push buttons down */
+  max-height: 250px;
+  overflow-x: hidden;
 }
 
-.buttons button {
-    width: 55px;
-    height: 55px;
-    margin: 5px;
-    font-size: 18px;
-    cursor: pointer;
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  padding-top: 10px; /* Ensure buttons are slightly pushed down from display */
+}
+
+.btn {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 9999px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 2rem;
+  font-weight: 500;
+  color: var(--text-color);
+  transition: background-color 0.1s;
+  border: none;
+  cursor: pointer;
+  box-shadow: none;
+}
+
+.btn:active {
+  opacity: 0.8;
+  filter: brightness(1.2);
 }
 
 .zero {
-    width: 120px;
+  grid-column: span 2;
+  aspect-ratio: 2 / 1;
+  justify-content: flex-start;
+  padding-left: 30%;
 }
+
+.num { background-color: var(--num-color); }
+.op { background-color: var(--op-color); }
+.spec { background-color: var(--spec-color); color: black; }
+.op.eq { background-color: var(--op-color); }
